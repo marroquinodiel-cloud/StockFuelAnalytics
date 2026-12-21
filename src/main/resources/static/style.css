@@ -1,0 +1,583 @@
+*{
+    box-sizing:border-box
+}
+body{
+    margin:0;
+    background:#f2f5f4;
+    color:#21323a;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    font-size:14px
+}
+.layout{
+    display:flex;
+    min-height:100vh
+}
+.sidebar{
+    width:245px;
+    background:#173238;
+    border-right:1px solid #dce5e5;
+    padding:30px 18px;
+    position:relative;flex-shrink:0
+}
+.brand{
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:-.8px;
+    margin-bottom:52px
+}
+.brand span:last-child{
+    color:#efb16b
+}
+.brandicon{
+    background:#284849;
+    color:#efb16b;
+    padding:8px;
+    border-radius:10px;
+    margin-right:6px
+}
+.sideheading,.eyebrow,label{
+    font-size:10px;
+    letter-spacing:1.7px;
+    font-weight:800;
+    color:#62737a
+}
+.sideheading{
+    margin:27px 12px 13px
+}
+.nav{
+    padding:14px;
+    border-radius:9px;
+    color:#c6d9db;
+    margin-bottom:7px
+}
+.nav.active{
+    background:#315254;
+    color:#ffcf95;
+    font-weight:700
+}
+.muted{
+    color:#596e75
+}
+.sideinfo{
+    padding:0 12px;
+    line-height:1.8
+}
+.sidebarbottom{
+    position:absolute;
+    bottom:32px;
+    left:27px;
+    color:#efb16b;
+    font-size:12px;
+    line-height:2
+}
+.sidebarbottom small{
+    color:#c2d3d3
+}
+main{
+    padding:40px;
+    max-width:1550px;
+    flex:1;min-width:0
+}
+header,.panelhead,.searchpanel,.quick,.searchrow,.ranges{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px
+}
+h1{
+    font-size:32px;
+    margin:8px 0
+}
+h2{
+    font-size:19px;
+    margin:8px 0
+}
+header p{
+    margin:0
+}
+.headerbadge{
+    border:1px solid #d6e6dd;
+    border-radius:20px;
+    padding:10px 14px;
+    color:#17756b;
+    background:#e8f3ec;
+    font-size:12px
+}
+.searchpanel,.panel,.metric{
+    background: #dcefe8;  /*Category background change*/
+    border:1px solid #dce5e5;
+    border-radius:15px
+}
+.searchpanel{
+    padding:23px;
+    margin-top:30px;
+    flex-wrap:wrap
+}
+.searchrow{
+    margin-top:10px
+}
+input, #symbol{
+    background:#f7f9f9;
+    border:1px solid #c9d7da;
+    border-radius:9px;
+    padding:14px 16px;
+    color:#21323a;font-size:15px;
+    width:270px;
+    outline:none
+}
+input:focus, select:focus{
+    border-color:#087d81
+}
+button{
+    cursor:pointer;
+    border:0;
+    border-radius:9px;
+    background:#087d81;
+    color:#ffffff;
+    padding:14px 19px;
+    font-weight:800
+}
+button:hover{
+    filter:brightness(1.1)
+}
+.quick span{
+    font-size:10px;
+    color:#62737a;
+    font-weight:800;
+    letter-spacing:1px
+}
+.quick button,.ranges button,.outline{
+    background:#f0f5f5;
+    color:#38575f;
+    padding:10px 12px;
+    border:1px solid #d0dfe0
+}
+.ranges button.active{
+    background:#e2f2ef;
+    color:#087d81;
+    border-color:#85bcb3
+}
+#status{
+    color:#526b73;
+    margin:16px 2px;
+    min-height:18px
+}
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px
+}
+.metric{
+    padding:22px
+}
+.metric div{
+    color:#526b73;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px
+}
+.metric strong{
+    display:block;
+    font-size:28px;
+    margin:17px 0 9px
+}
+.metric small
+{
+     color:#60767b
+}
+.positive{
+    color:#08765f!important
+}
+.negative{
+    color:#ac4933!important
+}
+.contentgrid{
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(280px,1fr);
+    gap:16px;
+    margin-top:17px
+}
+.panel{
+    padding:24px
+}
+.chartwrap{
+    height:320px;
+    margin-top:28px
+}
+.legend{
+    display:flex;
+    gap:20px;
+    color:#5c7077;
+    font-size:12px;
+    margin-top:12px
+}
+.legend span:first-child{
+    color:#087d81
+}
+.trend{
+    display:inline-block;
+    border:1px solid #bcdbd4;
+    border-radius:22px;
+    background:#e8f4ee;
+    padding:10px 16px;
+    margin:22px 0 12px;
+    font-weight:800
+}
+.consult p{
+    color:#465b65;
+    line-height:1.9;
+    min-height:96px
+}
+.detail{
+    display:flex;
+    justify-content:space-between;
+    border-top:1px solid #e0e7e9;
+    padding:18px 0;
+    color:#5f737a
+}
+.detail b{
+    color:#21323a
+}
+.disclaimer{
+    background:#eef5f1;
+    border-radius:10px;
+    padding:15px;
+    color:#526b73;
+    line-height:1.7;
+    font-size:12px;
+    margin-top:16px
+}
+.watch{
+    margin-top:17px
+}
+.watchitems{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0
+}
+.watchitems button{
+    background:#e2f2ef;
+    color:#087d81
+}
+.watch p{
+    font-size:12px
+}
+footer {
+    text-align:center;
+    color:#63787e;
+    font-size:12px;
+    padding:30px 0 5px
+}
+@media(max-width:1100px){
+    .sidebar{
+        display:none
+    }
+    .contentgrid{
+        grid-template-columns:1fr
+    }
+    .metrics{
+        grid-template-columns:repeat(2,1fr)
+    }
+}
+@media(max-width:650px){
+    main{padding:18px
+    }
+    header{
+        align-items:flex-start;
+        flex-direction:column
+    }
+    .searchpanel,.searchrow{
+        align-items:stretch;
+        flex-direction:column
+    }
+    input{
+        width:100%
+    }
+    .quick{
+        flex-wrap:wrap;
+        justify-content:flex-start
+    }
+    .metrics{
+        grid-template-columns:1fr 1fr
+    }
+    .metric{
+        padding:15px
+    }
+    .metric strong{font-size:21px
+    }
+    .panel{
+        padding:16px
+    }
+    .panelhead{
+        flex-wrap:wrap
+    }
+}
+/* Working navigation and watchlist actions */
+[hidden]{
+    display:none!important
+}
+.sidebar .nav{
+    display:block;
+    width:100%;text-align:left;
+    background:transparent;
+    border:0;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer
+}
+.sidebar .nav:hover{
+    background:#e8f4ee;
+    color:#21323a
+}
+.sidebar .nav.active{
+    background:#315254;
+    color:#ffcf95;
+    font-weight:700
+}
+.watch-entry{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:#f3f7f7;
+    border:1px solid #d0dfe0;
+    border-radius:10px;
+    padding:5px
+}
+.watch-entry .remove-fuel{
+    background:transparent;
+    color:#ab402d;
+    font-size:11px;
+    padding:9px
+}
+.watch-entry .remove-fuel:hover{
+    background:#fae6e1
+}
+@media(max-width:1100px){.sidebar{
+    display:block;
+    width:100%;
+    padding:16px;
+    position:static;
+    border-right:0;
+    border-bottom:1px solid #dce5e5
+}
+.layout{
+    display:block
+}
+    .brand{
+        margin-bottom:12px
+    }
+    .sidebar .nav{
+        display:inline-block;
+        width:auto;
+        margin-right:6px
+    }
+.sidebar .sideheading,.sidebar .sideinfo,.sidebarbottom{
+    display:none
+}}
+/* Company explorer and educational advisor */
+.directory{
+    width:100%;
+    border-top:1px solid #e1e9e9;
+    padding-top:19px;
+    margin-top:4px
+}
+.directorycontrols{
+    display:flex;
+    gap:10px;
+    margin:10px 0
+}
+.directorycontrols select,.directorycontrols input{
+    background:#f7f9f9;
+    border:1px solid #c9d7da;
+    border-radius:9px;
+    color:#21323a;
+    padding:11px 13px;
+    min-width:180px
+}
+.directorycontrols input{
+    flex:1
+}
+.companylist{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:8px
+}
+.promptchips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:18px 0
+}
+.promptchips button{
+    background:#f0f5f5;
+    border:1px solid #d0dfe0;
+    color:#34625d;
+    padding:10px 12px}
+.chatmessages{
+    background:#f7f9f9;
+    border:1px solid #dce5e5;
+    border-radius:12px;
+    padding:18px;min-height:180px;
+    max-height:350px;
+    overflow:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px
+}
+.chatmsg{
+    max-width:90%;
+    border-radius:12px;
+    padding:12px 15px;
+    line-height:1.7;
+    white-space:pre-wrap
+}
+.chatmsg.bot{
+    align-self:flex-start;
+    background:#e9f1f1;
+    color:#21323a
+}
+.chatmsg.user{
+    align-self:flex-end;
+    background:#d7ede5;
+    color:#21323a
+}
+.chatinput{
+    display:flex;
+    gap:10px;
+    margin-top:12px
+}
+.chatinput input{
+    flex:1;
+    width:auto
+}
+@media(max-width:650px){
+    .directorycontrols, .chatinput{
+        flex-direction:column
+    }
+    .directorycontrols input,.directorycontrols select{
+        width:100%
+    }
+    .chatmsg{
+        max-width:100%
+    }
+}
+.forecast-panel{
+    margin-top:22px
+}
+.forecastcontrols{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin:18px 0
+}
+.forecastcontrols select{
+    background:#f7f9f9;
+    color:#21323a;
+    border:1px solid #c9d7da;
+    padding:10px;
+    border-radius:8px
+}
+.forecastcontrols button{
+    padding:11px 18px;
+    border:0;border-radius:8px;
+    background:#087d81;
+    color:#ffffff;
+    font-weight:700;
+    cursor:pointer
+}
+.forecastcontrols button:disabled{
+    opacity:.5
+}
+.forecastchart{
+    height:310px;
+    position:relative;
+    margin-top:18px
+}
+.forecastmetrics{
+    display:flex;
+    ggap:20px;
+    flex-wrap:wrap;
+    margin-top:16px
+}
+.forecastmetrics>div{
+    padding:12px 18px;
+    background: #ff0000;
+    border-radius:9px;
+    display:flex;flex-direction:column;
+    gap:7px
+}
+.forecastmetrics strong{
+    font-size:22px
+}
+.forecastmetrics small{
+    color:#526b73
+}
+.prediction-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px
+}
+.prediction-table td,.prediction-table th{
+    text-align:left;
+    padding:10px;
+    border-bottom:1px solid #dce5e5
+}
+#forecastStatus{
+    margin-top:12px;
+    color:#526b73
+}
+/* Fuel dashboard theme: warm amber branding, teal data, bright analytical cards. */
+.sidebar {position:sticky;top:0;height:100vh;overflow:auto;color:#f5fbfa}
+.brand {display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:19px;letter-spacing:-.65px;line-height:1.25}
+.brandicon {display:grid;place-items:center;width:36px;height:36px;padding:0;margin-right:3px;font-size:18px}
+.sidebar .sideheading,.sidebar .sideinfo {color:#afc7c8}
+.sidebar .nav:hover {background:#284849;color:#fff}
+.sidebarbottom {position:static;margin:60px 10px 0}
+main {margin:0 auto;max-width:1440px;padding:32px 36px}
+header {background:#ffffff;border:1px solid #dce5e5;border-left:5px solid #d67829;padding:24px 26px;border-radius:15px}
+header h1 {font-size:34px;letter-spacing:-1.25px}
+header p {max-width:650px;line-height:1.5}
+.headerbadge {white-space:nowrap}
+.searchpanel {margin-top:18px;padding:20px 24px;gap:14px}
+.searchrow {justify-content:flex-start}
+#symbol {width:235px}
+.quick {flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.quick span {width:100%}
+button:disabled {opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid #d67829;outline-offset:3px}
+.companylist {grid-template-columns:repeat(4,minmax(0,1fr))}
+.company-item {display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:#f5f9f8;color:#253c43;border:1px solid #d7e6e1;text-align:left;padding:14px}
+.company-item:hover {border-color:#087d81;background:#e6f3f0}
+.company-item small {font-weight:500;color:#566d74}
+.metric,.panel,.searchpanel {box-shadow:0 2px 8px rgba(27,54,57,.035)}
+.metric:first-child {border-top:3px solid #087d81}
+.metric strong {font-size:32px;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin:10px 0 5px}
+.metric small {display:block;line-height:1.45}
+.metric .weekly-change {margin-top:7px}
+.chartwrap {position:relative;min-width:0;height:310px}
+.legend span:last-child {color:#b45f16}
+.consult p {min-height:0}
+.trend {margin:12px 0 4px;color:#175d51}
+.detail strong {font-variant-numeric:tabular-nums}
+.advisor-panel {margin-top:17px}
+.forecastchart {min-width:0}
+.prediction-table th {background:#f2f7f7;color:#38575f}
+footer a {color:#087d81;text-decoration:underline}
+@media(max-width:1100px) {
+    .sidebar {position:static;height:auto;overflow:visible}
+    .brand {margin-bottom:12px}
+    .sidebarbottom {display:none}
+    main {padding:24px}
+}
+@media(max-width:650px) {
+    main {padding:14px}
+    header {padding:18px}
+    header h1 {font-size:27px}
+    .headerbadge {white-space:normal}
+    #symbol {width:100%}
+    .companylist {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .metric strong {font-size:25px}
+    .chartwrap,.forecastchart {height:260px}
+}

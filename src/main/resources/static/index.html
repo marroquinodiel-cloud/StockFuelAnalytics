@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name = "viewport" content="width=device-width, initial-scale=1">
+    <title>FuelPrice Prediction | U.S. Fuel Intelligence</title> <link rel ="stylesheet" href = "style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+    <script src = "script.js" defer></script>
+</head><body>
+<div class = "layout"><aside class ="sidebar"><div class = "brand"><span class="brandicon" aria-hidden="true">⛽</span>FuelPrice<span>Prediction</span></div>
+    <div class = "sideheading">WORKSPACE</div>
+    <button type = "button" class = "nav active" data-view="overview">Fuel Overview</button>
+    <button type = "button" class = "nav" data-view="analysis">Fuel Price Analysis</button>
+    <button type = "button" class = "nav" data-view="watchlist">Watchlist</button>
+    <button type = "button" class = "nav" data-view="forecast">Fuel Price Forecast</button>
+    <button type = "button" class = "nav" data-view="advisor">Fuel Cost Advisor</button>
+    <div class = "sideheading">MARKET DATA</div>
+    <p class ="muted sideinfo">Weekly national retail fuel prices from the U.S. Energy Information Administration (EIA).</p>
+    <div class = "sidebarbottom">Educational fuel analytics<br><small>National averages · not live prices</small></div></aside>
+    <main><header><div><div class = "eyebrow">FUEL INTELLIGENCE / OVERVIEW</div><h1>Fuel Price Dashboard</h1>
+        <p class = "muted">Track weekly U.S. fuel prices, understand trends and explore experimental forecasts.</p></div>
+        <div class = "headerbadge">U.S. retail prices · USD/gal</div></header>
+        <section class = "searchpanel" id = "searchPanel"><div><label for="symbol">SELECT FUEL</label>
+        <div class = "searchrow"><select id="symbol" aria-label="Fuel type">
+                <option value="REGULAR" selected>Regular gasoline</option>
+                <option value="MIDGRADE">Midgrade gasoline</option>
+                <option value="PREMIUM">Premium gasoline</option>
+                <option value="DIESEL">Diesel</option>
+            </select>
+            <button id ="search">Analyze fuel →</button></div></div><div class = "quick"><span>QUICK SELECT</span>
+            <button data-symbol="REGULAR">Regular</button>
+            <button data-symbol="MIDGRADE">Midgrade</button>
+            <button data-symbol="PREMIUM">Premium</button>
+            <button data-symbol="DIESEL">Diesel</button></div><div class = "directory">
+            <label for="sector">FUEL DIRECTORY</label><div class = "directorycontrols">
+            <select id ="sector" aria-label="Filter by fuel category"><option value="all">All fuel categories</option></select>
+            <input id = "companySearch" type="search" placeholder = "Search fuel type" aria-label="Search fuels">
+            </div><div id = "companyList" class = "companylist">
+            </div><p class = "muted small">
+            Select a fuel to view the EIA national weekly retail price series.</p></div></section>
+            <div id="status" role="status">Choose a fuel and select Analyze fuel</div>
+        <section class ="metrics" id="metricsPanel"><article class = metric><div>LATEST PRICE</div>
+        <strong id="price">—</strong><small>USD/gal</small><small class="weekly-change" id="change">Weekly change —</small></article><article class = "metric">
+            <div>52-WEEK HIGH</div><strong id = "high">-</strong><small>USD/gal · available weeks</small></article>
+            <article class = "metric"><div>52-WEEK LOW</div><strong id = "low">-</strong><small>USD/gal · available weeks</small>
+                </article><article class = "metric"><div>20-WEEK AVERAGE</div><strong id="sma">-</strong>
+            <small>USD/gal · simple moving average</small></article></section>
+        <section class = "contentgrid" id="analysisPanel"><article class = "panel chartpanel"><div class = "panelhead">
+            <div><div class = "eyebrow">PRICE HISTORY</div><h2><span id="chartSymbol">Fuel</span> price history</h2>
+                <p id="asof" class="muted">Select a fuel to load chart</p></div><div class = "ranges">
+            <button class = "range active" data-count="26">26W</button>
+            <button class = "range" data-count="52">52W</button><button class = "range" data-count="104">104W</button>
+            </div></div><div class = "chartwrap"><canvas id="chart" aria-label = "Historical weekly fuel price line chart">
+        </canvas></div><div class = "legend"><span>Weekly price</span><span>- - 20-week moving average</span></div></article>
+            <article class = "panel consult"><div class = "eyebrow">TREND ANALYSIS</div><h2>Price Consultant</h2><div class ="trend" id="trend">
+                Awaiting analysis</div>
+                <p id="analysis">
+                    The consultant evaluates historical weekly fuel prices against a simple
+                    moving average and explains the observed trend.
+                </p>
+
+                <div class="detail">Observations <strong id="observations">—</strong></div>
+                <div class="detail">Latest data date <strong id="date">—</strong></div></article></section>
+                <section class ="panel forecast-panel" id="forecastPanel"><div class = "panelhead"><div><div class = "eyebrow">
+                    EXPERIMENTAL FORECAST - EDUCATIONAL</div><h2>Fuel Price Prediction</h2></div></div><p class = "muted">
+                    Linear regression on the latest 30 weekly observations. Compare predictions with a held-out test period.
+                    Forecast dates are weekly intervals; results are estimates in dollars per gallon.</p><div class = "forecastcontrols">
+                    <label for ="forecastDays">Forecast weeks</label>
+                    <select id = "forecastDays"><option value="3">3 weeks</option><option value="5" selected>5 weeks</option>
+                    <option value = "10">10 weeks</option></select><button type = "button" id="predictButton" disabled>Generate forecast →</button>
+                    </div><div id="forecastStatus" role="status">Load a fuel to generate a forecast.</div>
+                    <div class = "forecastresults" id="forecastResults" hidden><div class = "forecastmetrics"><div><small>Model validation MAE</small>
+                        <strong id ="forecastMAE">-</strong></div><div><small>Naive baseline MAE</small><strong id="baselineMAE">-</strong></div>
+                        </div><div class = "forecastchart">
+                        <canvas id="forecastChart" aria-label = "Historical fuel prices and experimental future forecast"></canvas>
+                    </div><div id="forecastTable"></div><p id="forecastWarning" class = "muted small"></p></div></section>
+                <section class = "panel advisor-panel" id="advisorPanel"><div class = "panelhead"><div><div class = "eyebrow">
+                    RULE-BASED EDUCATIONAL ASSISTANT</div><h2>Fuel Cost Advisor</h2></div></div><p class = "muted">Ask about fuel costs, refueling, price trends or uncertainty. The assistant calculates estimated fuel costs using the latest national average.</p><div class ="promptchips"><button type="button" data-prompt ="How much would 15 gallons cost?">
+                    Cost of 15 gallons</button><button type ="button" data-prompt = "Should I wait to refuel?">Wait to refuel?</button>
+                    <button type = "button" data-prompt = "Explain the trend and moving average">Explain trend</button>
+                    <button type="button" data-prompt ="What are the risks?">Risk checklist</button>
+                    </div><div id = "chatMessages" class = "chatmessages" role="log" aria-live="polite">
+                    <div class = "chatmsg bot">Welcome! Select a fuel, then ask about prices, trends or the cost of a fill-up. I use transparent rules and national historical data.</div></div><form id="advisorForm" class = "chatinput">
+                    <input id = "advisorQuestion" type="text" maxlength="300" placeholder="e.g. How much for 12 gallons?"
+                           aria-label="Question for fuel cost advisor" required><button type="submit">
+                    Ask advisor →</button></form><p class = "muted small">
+                    Estimates are educational and do not represent individual gas station prices.</p></section>
+                <section class = "panel watch" id="watchPanel"><div class = "panelhead"><div><div class = "eyebrow">
+                    YOUR SHORTLIST</div><h2>Fuel Watchlist</h2></div><button id="addwatch" class="outline" disabled>+ Save selected fuel</button>
+                    </div><div id="watchlist" class = "watchitems">No fuels saved yet.</div><p class = "muted">
+                    Your watchlist is saved in this browser, not a server.</p></section>
+                <footer>FuelPrice Prediction · Java Spring Boot, HTML, CSS, JavaScript &amp; Chart.js · Data: <a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener">U.S. EIA</a>
+                </footer></main></div></body></html>
