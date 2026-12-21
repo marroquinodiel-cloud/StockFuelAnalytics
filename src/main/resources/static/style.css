@@ -14,7 +14,7 @@ body{
 }
 .sidebar{
     width:245px;
-    background:#173238;
+    background: #087d81;
     border-right:1px solid #dce5e5;
     padding:30px 18px;
     position:relative;flex-shrink:0
@@ -26,7 +26,7 @@ body{
     margin-bottom:52px
 }
 .brand span:last-child{
-    color:#efb16b
+    color: #ffffff
 }
 .brandicon{
     background:#284849;
@@ -66,12 +66,12 @@ body{
     position:absolute;
     bottom:32px;
     left:27px;
-    color:#efb16b;
+    color: #ffffff;
     font-size:12px;
     line-height:2
 }
 .sidebarbottom small{
-    color:#c2d3d3
+    color: #ffffff
 }
 main{
     padding:40px;
@@ -183,7 +183,7 @@ button:hover{
 }
 .metric small
 {
-     color:#60767b
+    color:#60767b
 }
 .positive{
     color:#08765f!important
@@ -332,7 +332,7 @@ footer {
 }
 .sidebar .nav.active{
     background:#315254;
-    color:#ffcf95;
+    color: #ffffff;
     font-weight:700
 }
 .watch-entry{
@@ -361,9 +361,9 @@ footer {
     border-right:0;
     border-bottom:1px solid #dce5e5
 }
-.layout{
-    display:block
-}
+    .layout{
+        display:block
+    }
     .brand{
         margin-bottom:12px
     }
@@ -372,9 +372,9 @@ footer {
         width:auto;
         margin-right:6px
     }
-.sidebar .sideheading,.sidebar .sideinfo,.sidebarbottom{
-    display:none
-}}
+    .sidebar .sideheading,.sidebar .sideinfo,.sidebarbottom{
+        display:none
+    }}
 /* Company explorer and educational advisor */
 .directory{
     width:100%;
@@ -503,7 +503,7 @@ footer {
 }
 .forecastmetrics>div{
     padding:12px 18px;
-    background: #ff0000;
+    background: #71c654;
     border-radius:9px;
     display:flex;flex-direction:column;
     gap:7px
@@ -529,14 +529,23 @@ footer {
     color:#526b73
 }
 /* Fuel dashboard theme: warm amber branding, teal data, bright analytical cards. */
-.sidebar {position:sticky;top:0;height:100vh;overflow:auto;color:#f5fbfa}
+.sidebar {
+    position:sticky;
+    top:0;height:100vh;overflow:auto;
+    color:#f5fbfa}
 .brand {display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:19px;letter-spacing:-.65px;line-height:1.25}
 .brandicon {display:grid;place-items:center;width:36px;height:36px;padding:0;margin-right:3px;font-size:18px}
-.sidebar .sideheading,.sidebar .sideinfo {color:#afc7c8}
+.sidebar .sideheading,.sidebar .sideinfo {
+    color: #e3eaed
+}
 .sidebar .nav:hover {background:#284849;color:#fff}
 .sidebarbottom {position:static;margin:60px 10px 0}
 main {margin:0 auto;max-width:1440px;padding:32px 36px}
-header {background:#ffffff;border:1px solid #dce5e5;border-left:5px solid #d67829;padding:24px 26px;border-radius:15px}
+header {
+    background:#ffffff;
+    border:1px solid #dce5e5;
+    border-left:5px solid #087d81;
+    padding:24px 26px;border-radius:15px}
 header h1 {font-size:34px;letter-spacing:-1.25px}
 header p {max-width:650px;line-height:1.5}
 .headerbadge {white-space:nowrap}
